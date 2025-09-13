@@ -1,0 +1,14 @@
+node_modules
+OLD BACKUPS
+*.zip
+*.rar
+*.nb3
+*.png
+*.jpeg
+*.jpg
+*.pdf
+*.txt
+Logs
+logger
+*.jfif
+*.xlsx

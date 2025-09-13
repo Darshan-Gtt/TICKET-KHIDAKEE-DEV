@@ -1,0 +1,246 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"> -->
+  <style>
+    html,
+    body {
+      margin: 20px;
+      box-sizing: border-box;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    * {
+      font-style: normal !important;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffffff;
+    }
+
+    .pdf-page {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .ticket-wrapper {
+      width: 600px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      margin: 50px auto 20px auto;
+    }
+
+    .ticket-main-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-bottom: 1px solid grey;
+    }
+
+    .ticket-main-table td {
+      padding: 5px;
+      vertical-align: top;
+    }
+
+    .left-section-cell {
+      width: 40%;
+      padding: 20px;
+      border-right: 2px dashed #dc143c;
+    }
+
+    .event-header {
+      background-color: #dc143c;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+    }
+
+    .venue-name {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .event-title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .detail-section {
+      margin-bottom: 20px;
+    }
+
+    .detail-title {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .detail-value {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .payment-details-table {
+      width: 100%;
+      margin-top: 20px;
+      border-top: 1px solid #ccc;
+    }
+
+    .payment-details-table td {
+      font-size: 14px;
+      padding: 4px 0;
+    }
+
+    .payment-details-table .total-row td {
+      font-weight: bold;
+      padding-top: 10px;
+    }
+
+    .right-section-cell {
+      width: 60%;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .qr-code-container img {
+      width: 150px;
+      height: 150px;
+      border-radius: 8px;
+      border: 5px solid #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .booking-code {
+      font-family: monospace;
+      font-size: 13px;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .purchase-date {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .ticket-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #777;
+      margin-top: 10px;
+    }
+
+    .terms-section {
+      width: 600px;
+      font-size: 12px;
+      color: #555;
+      margin-top: 30px;
+      line-height: 1.6;
+      border-top: 1px solid #ccc;
+      padding-top: 15px;
+    }
+
+    .terms-title {
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="pdf-page">
+    <div class="ticket-wrapper">
+      <table class="ticket-main-table">
+        <tr>
+          <td colspan="2">
+            <div class="event-header">
+              <div class="venue-name">{{CinemaName}}</div>
+              <div class="event-title">{{MovieTitle}}</div>
+              <div style="display: flex; justify-content:end ; align-items: center;text-align: end;">
+ 
+ 
+                <div style="text-align: center;width: 200px;float: right;">
+                  {{MEMBERTICKET}}
+                </div>
+              </div>
+ 
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="left-section-cell">
+            <div class="detail-section">
+              <div class="detail-title">Date & Time</div>
+              <div class="detail-value">{{ShowDateTime}}</div>
+            </div>
+            <div class="detail-section">
+              <div class="detail-title">Venue</div>
+              <div class="detail-value">{{Theater}}</div>
+            </div>
+            <div class="detail-section">
+              <div class="detail-title">Seat Info</div>
+              <div class="detail-value">{{SeatNumbers}}</div>
+            </div>
+            <div class="detail-section">
+              <div class="detail-title">Age Group</div>
+              <div class="detail-value">{{AgeGroup}}</div>
+            </div>
+            <table class="payment-details-table">
+              <tr>
+                <td>Sub Total</td>
+                <td style="text-align:right;">₹{{SubTotal}}</td>
+              </tr>
+              <tr>
+                <td>Taxes & Fees</td>
+                <td style="text-align:right;">₹{{TaxesAndFees}}</td>
+              </tr>
+              <tr class="total-row">
+                <td>Total</td>
+                <td style="text-align:right;">₹{{TotalAmount}}</td>
+              </tr>
+            </table>
+          </td>
+          <td class="right-section-cell">
+            <div class="qr-code-container">
+              <img src="{{QRCodeImage}}" alt="QR Code" />
+            </div>
+            <div class="booking-code">{{BookingID}}</div>
+            <div class="purchase-date">{{PurchaseDate}}</div>
+          </td>
+        </tr>
+      </table>
+      <div class="ticket-footer">
+        Present this ticket at the entrance. Valid ID may be required.
+      </div>
+    </div>
+
+    <!-- Terms & Conditions Section -->
+    <div class="terms-section">
+      <div class="terms-title">Terms & Conditions</div>
+      {{TermsAndConditions}}
+    </div>
+  </div>
+</body>
+
+</html>

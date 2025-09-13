@@ -1,0 +1,221 @@
+const express = require('express');
+const router = express.Router();
+const { storeAPIRequestData } = require('../Services/global');
+const compression = require("compression")
+const asyncHandler = require("../utilities/asyncHandler");
+
+router
+
+	// .use('*', require('../Services/global').checkAuth)
+	.post('/razorpay/webhook',asyncHandler(require('../Services/Event Management/eventticketBookingDetails').webhookHandler))
+	.post('/importChartedSeatLayout', asyncHandler(require('../Services/Event Management/eventticketBookingDetails').importChartedSeatLayout))
+	.post('/getChartedSeatLayout', asyncHandler(require('../Services/Event Management/eventticketBookingDetails').getChartedSeatLayout))
+	.post('/web/getPayableCharted', asyncHandler(require('../Services/Event Management/eventticketBookingDetails').getPayableCharted))
+	.post('/web/seatReleaseCharted', asyncHandler(require('../Services/Event Management/eventticketBookingDetails').seatReleaseCharted))
+	.post('/downloadFile', asyncHandler(require('../Services/global').downloadFile))
+	//.post('/downloadFile', require('../Services/global').downloadFileS3)
+	
+	.post('/web/getPayableChartedFrebase', asyncHandler(require('../Services/Event Management/eventticketBookingDetails').getPayableChartedFrebase))
+	
+	.post('/banner/get', asyncHandler(require('../Services/Website Management/banner').get))
+	.post('/member/sendOTP', asyncHandler(require('../Services/Website Management/member').sendOTP))
+	.post('/member/verifyOTP', asyncHandler(require('../Services/Website Management/member').verifyOTP))
+	.post('/language/get', asyncHandler(require('../Services/Masters/language').get))
+	.post('/genres/get', asyncHandler(require('../Services/Masters/genres').get))
+	.post('/city/get', asyncHandler(require('../Services/Masters/city').get))
+	.post('/upload/castImages', asyncHandler(require('../Services/global').castImages))
+	.post('/upload/actualTheatreLayoutImage', asyncHandler(require('../Services/global').actualTheatreLayoutImage))
+	.post('/upload/bannerImages', asyncHandler(require('../Services/global').bannerImages))
+	// .post('/api/upload/:folderName', require('../Services/global').uploadFiles)
+	.post('/deleteFiles', asyncHandler(require('../Services/global').deleteFiles))
+	.post('/contactus/create', asyncHandler(require('../Services/Website Management/contactUs').create))
+	.post('/web/getHomeSectionsWithEvents', asyncHandler(require('../Services/Website Management/websiteSectionMapping').getHomeSectionsWithEvents))
+	.post('/web/getPayable', asyncHandler(require('../Services/Event Management/eventticketBookingDetails').getPayable))
+	.post('/tags/get', asyncHandler(require('../Services/Masters/tags').get))
+	.post('/subCategory/get', asyncHandler(require('../Services/Masters/subCategory').get))
+	.post('/search/globalSearch', asyncHandler(require('../Services/globalSearch').get))
+	.post('/cast/get', asyncHandler(require('../Services/Masters/cast').get))
+	.post('/event/get', asyncHandler(require('../Services/Event Management/event').get))
+	.post('/category/get', asyncHandler(require('../Services/Masters/category').get))
+	.post('/websiteSectionManagement/getMappingData', asyncHandler(require('../Services/Website Management/websiteSectionManagement').getMappingData))
+	.post('/web/getEventList', asyncHandler(require('../Services/Event Management/event').getEventList))
+	.post('/web/getAllEventList', asyncHandler(require('../Services/Event Management/event').getAllEventList))
+	.post('/web/getDistinct', asyncHandler(require('../Services/Event Management/event').getDistinct))
+	.post('/web/complaint/create', asyncHandler(require('../Services/Website Management/complaint').create))
+	.post('/web/getBooking', asyncHandler(require('../Services/Event Management/eventScheduleDetails').getBooking))
+	.post('/web/getPlans', asyncHandler(require('../Services/Subscription/subscriptionPlans').get))
+	.post('/web/addViews', asyncHandler(require('../Services/Website Management/blogViewsDetails').addViews))
+	.post('/web/createOrGetMember', asyncHandler(require('../Services/Website Management/member').createOrGetMember))
+	.post('/web/sendOTPWA', asyncHandler(require('../Services/Website Management/member').sendOTPWA))
+	.post('/web/addPaymentTransactions', asyncHandler(require('../Services/Reports/paymentGatewayTransactions').addPaymentTransactions))
+	.post('/web/addTicketBookingDetails', asyncHandler(require('../Services/Event Management/eventticketBookingDetails').addTicketBookingDetails))
+	.use('/api/blogViewsDetails', asyncHandler(require('./Website Management/blogViewsDetails')))
+	.post('/web/getEventDetails', asyncHandler(require('../Services/Event Management/event').getEventDetails))
+	.post('/web/getEventInterest', asyncHandler(require('../Services/Website Management/eventInterestMapping').getEventInterest))
+	.post('/web/getEventReviewRatings', asyncHandler(require('../Services/Website Management/eventRatingReviewMapping').getEventReviewRatings))
+	.post('/bannerEventMapping/getBannerEvents', asyncHandler(require('../Services/Website Management/bannerEventMapping').getBannerEvents))
+	.post('/web/getRatingReviewLikeCount', asyncHandler(require('../Services/Website Management/eventRatingReviewLikes').getRatingReviewLikeCount))
+	.post('/web/getBlog', asyncHandler(require('../Services/Website Management/blog').getBlog))
+	.post('/web/getTags', asyncHandler(require('../Services/Website Management/blog').getTags))
+	.post('/web/getVenue', asyncHandler(require('../Services/Venue Management/venue').getVenue))
+	.post('/web/getVenueWiseUpcommingEvents', asyncHandler(require('../Services/Venue Management/venue').getVenueWiseUpcommingEvents))
+	.post('/web/venueRatingReviewDetails', asyncHandler(require('../Services/Venue Management/venueRatingReviewDetails').get))
+	.post('/web/getAmenity', asyncHandler(require('../Services/Masters/amenity').get))
+	.post('/web/getCityBanners', asyncHandler(require('../Services/Website Management/bannerCityMapping').getCityBanners))
+	.post('/blogCommentMapping/get', asyncHandler(require('../Services/Website Management/blogCommentMapping').get))
+	.post('/web/getCast', asyncHandler(require('../Services/Masters/cast').getCast))
+	.post('/web/getDistinctEventTypesWithCount', asyncHandler(require('../Services/Website Management/blog').getDistinctEventTypesWithCount))
+	.post('/user/sendOTP', asyncHandler(require('../Services/UserAccess/user').sendOTP))
+	.post('/user/verifyOTP', asyncHandler(require('../Services/UserAccess/user').verifyOTP))
+	.post('/user/forgetChangePassword', asyncHandler(require('../Services/UserAccess/user').forgetChangePassword))
+	.post('/web/getDateTime', asyncHandler(require('../Services/Event Management/eventScheduleDetails').getDateTime))
+	//.post('/web/getVenueJson', asyncHandler(require('../Services/Event Management/eventTicketBooking').getVenueJson)
+	.post('/web/getVenueJson',compression(), asyncHandler(require('../Services/Event Management/eventTicketBooking').getVenueJson))
+	.post('/web/addCartDetails', asyncHandler(require('../Services/Event Management/eventticketBookingDetails').addCartDetails))
+	.post('/web/getApplicableCoupons', asyncHandler(require('../Services/CouponModule/coupon').getApplicableCoupons))
+	.post('/web/getPayableWithCoupon', asyncHandler(require('../Services/CouponModule/coupon').getPayableWithCoupon))
+	.post('/web/createTemporarySeats', asyncHandler(require('../Services/Event Management/temporarySeats').create))
+	.post('/web/getTemporarySeats', asyncHandler(require('../Services/Event Management/temporarySeats').get))
+	.post('/web/clearAppliedCoupon', asyncHandler(require('../Services/CouponModule/coupon').clearAppliedCoupon))
+	.post('/web/clearAppliedCouponWithoutCalculation', asyncHandler(require('../Services/CouponModule/coupon').clearAppliedCouponWithoutCalculation))
+	.post('/web/seatRelease', asyncHandler(require('../Services/Event Management/eventticketBookingDetails').seatRelease))
+	.post('/web/removeBenifits', asyncHandler(require('../Services/Subscription/userSubscriptions').removeBenifits))
+	.post('/web/getSubscriptionDetails', asyncHandler(require('../Services/Subscription/userSubscriptions').get))
+	.post('/web/getUserBookingData', asyncHandler(require('../Services/Event Management/eventticketBookingDetails').getUserBookingData))
+	.post('/web/getCurrentBanner', asyncHandler(require('../Services/Website Management/adBannerMaster').getCurrentBanner))
+
+
+	// // Checking Authorization and Authentication
+	.use('/api', asyncHandler(require('../Services/global').checkToken))
+
+	//Login for Admin Panel
+	.post('/user/login', asyncHandler(require('../Services/UserAccess/user').login))
+
+	//Basice Form, Roles and User creation and their mappings
+	.use('/api/form', asyncHandler(require('./UserAccess/form')))
+	.use('/api/role', asyncHandler(require('./UserAccess/role')))
+	.use('/api/roleDetail', asyncHandler(require('./UserAccess/roleDetail')))
+	.use('/api/user', asyncHandler(require('./UserAccess/user')))
+	.use('/api/userRoleMapping', asyncHandler(require('./UserAccess/userRoleMapping')))
+
+	//Master Forms
+	.use('/api/city', asyncHandler(require('./Masters/city')))
+	.use('/api/language', asyncHandler(require('./Masters/language')))
+	.use('/api/genres', asyncHandler(require('./Masters/genres')))
+	.use('/api/subCategory', asyncHandler(require('./Masters/subCategory')))
+	.use('/api/category', asyncHandler(require('./Masters/category')))
+	.use('/api/termsConditions', asyncHandler(require('./Masters/termsConditions')))
+	.use('/api/extra', asyncHandler(require('./Masters/extra')))
+	.use('/api/banner', asyncHandler(require('./Website Management/banner')))
+	.use('/api/seatLayoutGroupNames', asyncHandler(require('./Venue Management/seatLayoutGroupNames')))
+	.use('/api/cast', asyncHandler(require('./Masters/cast')))
+	.use('/api/contactus', asyncHandler(require('./Website Management/contactUs')))
+	.use('/api/notification', asyncHandler(require('./notification')))
+	.use('/api/member', asyncHandler(require('./Website Management/member')))
+	.use('/api/district', asyncHandler(require('./Masters/district')))
+	.use('/api/state', asyncHandler(require('./Masters/state')))
+	.use('/api/tags', asyncHandler(require('./Masters/tags')))
+
+	//Image/File Upload
+	.post('/upload/castImages', asyncHandler(require('../Services/global').castImages))
+	.post('/upload/actualTheatreLayoutImage', asyncHandler(require('../Services/global').actualTheatreLayoutImage))
+	.post('/upload/bannerImages', asyncHandler(require('../Services/global').bannerImages))
+	.post('/api/upload/:folderName', asyncHandler(require('../Services/global').uploadFiles))
+	//.post('/api/upload/:folderName', asyncHandler(require('../Services/global').uploadFilesTos3)
+	// .use('/api/downloadFileS3/:fileName/:folderName', asyncHandler(require('../Services/global').downloadFileS3)
+	.post('/deleteFiles', asyncHandler(require('../Services/global').deleteFiles))
+
+	.use('/api/eventRatingReviewMapping', asyncHandler(require('./Website Management/eventRatingReviewMapping')))
+	.use('/api/eventInterestMapping', asyncHandler(require('./Website Management/eventInterestMapping')))
+	.use('/api/eventRatingReviewLikes', asyncHandler(require('./Website Management/eventRatingReviewLikes')))
+
+	.use('/api/memberActionLogs', asyncHandler(require('./Website Management/memberActionLogs')))
+	.use('/api/memberEmailPreferences', asyncHandler(require('./Website Management/memberEmailPreferences')))
+	.use('/api/memberInAppPreferences', asyncHandler(require('./Website Management/memberInAppPreferences')))
+	.use('/api/memberPushPreferences', asyncHandler(require('./Website Management/memberPushPreferences')))
+	.use('/api/memberSmsPreferences', asyncHandler(require('./Website Management/memberSmsPreferences')))
+	.use('/api/memberWhatsappPreferences', asyncHandler(require('./Website Management/memberWhatsappPreferences')))
+	.use('/api/advertise', asyncHandler(require('./Website Management/advertise')))
+	.use('/api/memberWatchListDetails', asyncHandler(require('./Website Management/memberWatchListDetails')))
+	.use('/api/blog', asyncHandler(require('./Website Management/blog')))
+
+	.use('/api/emailCategory', asyncHandler(require('./emailCategory')))
+	.use('/api/emailMessage', asyncHandler(require('./emailMessage')))
+	.use('/api/emailMessageImages', asyncHandler(require('./emailMessageImages')))
+	.use('/api/websiteSectionManagement', asyncHandler(require('./Website Management/websiteSectionManagement')))
+	.use('/api/websiteSectionMapping', asyncHandler(require('./Website Management/websiteSectionMapping')))
+
+	.use('/api/blogSeoMetadata', asyncHandler(require('./Website Management/blogSeoMetadata')))
+	.use('/api/amenity', asyncHandler(require('./Masters/amenity')))
+
+	.use('/api/bannerCityMapping', asyncHandler(require('./Website Management/bannerCityMapping')))
+	.use('/api/bannerEventMapping', asyncHandler(require('./Website Management/bannerEventMapping')))
+
+	.use('/api/venue', asyncHandler(require('./Venue Management/venue')))
+	.use('/api/venueSeatjson', asyncHandler(require('./Venue Management/venueSeatjson')))
+.use('/api/eventOrganiserMapping', require('./Event Management/eventOrganiserMapping'))
+    .use('/api/eventOrganiserActivityLog', require('./Event Management/eventOrganiserActivityLog'))
+	//event Management
+	.use('/api/event', asyncHandler(require('./Event Management/event')))
+	.use('/api/eventCastMapping', asyncHandler(require('./Event Management/eventCastMapping')))
+	.use('/api/eventMetaInfo', asyncHandler(require('./Event Management/eventMetaInfo')))
+
+	.use('/api/venueLayoutDetils', asyncHandler(require('./Venue Management/venueLayoutDetils')))
+	.use('/api/manageUnchartedVenue', asyncHandler(require('./Venue Management/manageUnchartedVenue')))
+	.use('/api/venueSeatLayoutJson', asyncHandler(require('./Venue Management/venueSeatLayoutJson')))
+	.use('/api/coOrdinator', asyncHandler(require('./Masters/coOrdinator')))
+
+	.use('/api/eventSchedule', asyncHandler(require('./Event Management/eventSchedule')))
+	.use('/api/eventScheduleDetails', asyncHandler(require('./Event Management/eventScheduleDetails')))
+	.use('/api/eventTicketBooking', asyncHandler(require('./Event Management/eventTicketBooking')))
+
+	.use('/api/eventExtraInfo', asyncHandler(require('./Event Management/eventExtraInfo')))
+	.use('/api/venueInterestMapping', asyncHandler(require('./Venue Management/venueInterestMapping')))
+	.use('/api/venueRatingReviewDetails', asyncHandler(require('./Venue Management/venueRatingReviewDetails')))
+
+	.use('/api/blogCommentMapping', asyncHandler(require('./Website Management/blogCommentMapping')))
+	.use('/api/blogInterestMapping', asyncHandler(require('./Website Management/blogInterestMapping')))
+
+	.use('/api/blogLikeMapping', asyncHandler(require('./Website Management/blogLikeMapping')))
+	.use('/api/complaint', asyncHandler(require('./Website Management/complaint')))
+	.use('/api/eventticketBookingDetails', asyncHandler(require('./Event Management/eventticketBookingDetails')))
+	.use('/api/paymentGatewayTransactions', asyncHandler(require('./Reports/paymentGatewayTransactions')))
+	.use('/api/userTicketBooking', asyncHandler(require('./UserAccess/userTicketBooking')))
+
+	//Subscription API's
+	.use('/api/subscriptionPlans', asyncHandler(require('./Subscription/subscriptionPlans')))
+	.use('/api/subscriptionScopeMapping', asyncHandler(require('./Subscription/subscriptionScopeMapping')))
+	.use('/api/subscriptionDiscountRules', asyncHandler(require('./Subscription/subscriptionDiscountRules')))
+	.use('/api/userSubscriptions', asyncHandler(require('./Subscription/userSubscriptions')))
+	.use('/api/eventLikeMapping', asyncHandler(require('./Event Management/eventLikeMapping')))
+	.use("/api/scheduledEventSubscriptionPlan", asyncHandler(require('./Event Management/scheduledEventSubscriptionPlan')))
+
+	//couponModule
+	.use('/api/coupon', asyncHandler(require('./CouponModule/coupon')))
+	.use('/api/couponType', asyncHandler(require('./CouponModule/couponType')))
+	.use('/api/couponCityMapping', asyncHandler(require('./CouponModule/couponCityMapping')))
+	.use('/api/couponCategoryMapping', asyncHandler(require('./CouponModule/couponCategoryMapping')))
+	.use('/api/couponVenueMapping', asyncHandler(require('./CouponModule/couponVenueMapping')))
+	.use('/api/couponEventMapping', asyncHandler(require('./CouponModule/couponEventMapping')))
+	.use('/api/couponScopeMapping', asyncHandler(require('./CouponModule/couponScopeMapping')))
+
+	.use('/api/eventResendTicket', asyncHandler(require('./Event Management/eventResendTicket')))
+	.use('/api/eventVenueDateChange', asyncHandler(require('./Event Management/eventVenueDateChange')))
+	.use('/api/emailTemplate', asyncHandler(require('./Masters/emailTemplate')))
+	.use('/api/placeholder', asyncHandler(require('./Config/placeholder')))
+	.use('/api/tempaltecategory', asyncHandler(require('./Config/tempaltecategory')))
+
+	.use('/api/temporarySeats', asyncHandler(require('./Event Management/temporarySeats')))
+	.use('/api/whatsappTemplate', asyncHandler(require('./Masters/whatsappTemplate')))
+	.use('/api/reports', asyncHandler(require('./Reports/bookingReports')))
+
+	.use('/api/draftEventsSchedules', asyncHandler(require('./Event Management/draftEventsSchedules')))
+
+	.use('/api/adBannerMaster', asyncHandler(require('./Website Management/adBannerMaster')))
+	.use('/api/extraInformation', asyncHandler(require('./Website Management/extraInformation')))
+	.use('/api/extraInformationMapping', asyncHandler(require('./Website Management/extraInformationMapping')))
+	
+	.use('/api/userSubscriptionReports', asyncHandler(require('./Reports/userSubscriptionReports')))
+	.use('/api/occupation', asyncHandler(require('./Masters/occupation')))
+
+module.exports = router;
